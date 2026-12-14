@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         destination: "/sims/money-stack?utm_source=youtube&utm_medium=video&utm_campaign=money-stack",
         permanent: false,
       },
+      {
+        source: "/fold",
+        destination: "/sims/paper-fold?utm_source=youtube&utm_medium=video&utm_campaign=paper-fold",
+        permanent: false,
+      },
     ];
   },
 };
