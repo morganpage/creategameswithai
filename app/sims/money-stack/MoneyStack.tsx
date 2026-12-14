@@ -3,25 +3,28 @@
 import { useEffect, useRef } from "react";
 
 // $1-per-second money stack simulator (companion to the Ask Pixie video).
-// One bill = 0.109 mm thick, 1 g. Time runs on a log slider from 1 s to 1e15 s.
-const BILL = 0.109e-3, KG = 0.001, YEAR = 365.25 * 86400, MOON = 384.4e6, MAX_LOG = 15;
+// One bill = 0.109 mm thick, 1 g. Time runs on a log slider from 1 s to 1e16 s.
+const BILL = 0.109e-3, KG = 0.001, YEAR = 365.25 * 86400, MOON = 384.4e6, SUN = 149.6e9, MAX_LOG = 16;
 const MARKS: [number, string][] = [
   [1.7, "You"], [10, "3-storey house"], [96, "Elizabeth Tower (Big Ben)"], [330, "Eiffel Tower"],
   [828, "Burj Khalifa"], [8849, "Mount Everest"], [11000, "Airliners cruising"], [100e3, "Edge of space"],
   [400e3, "International Space Station"], [20.2e6, "GPS satellites"], [35.786e6, "Geostationary orbit"],
-  [MOON, "The Moon"],
+  [MOON, "The Moon"], [1.5e9, "James Webb Space Telescope"], [38e9, "Venus at its closest"],
+  [54.6e9, "Mars at its closest"], [SUN, "The Sun"], [588e9, "Jupiter at its closest"],
+  [1.2e12, "Saturn at its closest"], [5.9e12, "Pluto (average)"], [25.9e12, "Voyager 1 (one light-day away)"],
 ];
 const RATES = [1, 10, 100, 1000];
 const JUMPS: [string, (rate: number) => number][] = [
   ["Million", r => 1e6 / r], ["Billion", r => 1e9 / r], ["Trillion", r => 1e12 / r],
   ["80-year life", () => 80 * YEAR], ["The Moon", r => MOON / BILL / r],
+  ["The Sun", r => SUN / BILL / r],
 ];
 const PIXIE_FOOT_X = 101 / 208; // Pixie's body centre in pixie.png, as a fraction of its width
 
 const nf = (v: number, d = 0) => v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
 function money(v: number) {
   if (v < 1e6) return "$" + nf(Math.floor(v));
-  for (const [n, w] of [[1e15, "quadrillion"], [1e12, "trillion"], [1e9, "billion"], [1e6, "million"]] as const)
+  for (const [n, w] of [[1e18, "quintillion"], [1e15, "quadrillion"], [1e12, "trillion"], [1e9, "billion"], [1e6, "million"]] as const)
     if (v >= n) { const x = v / n; return "$" + nf(x, x < 10 ? 2 : x < 100 ? 1 : 0) + " " + w; }
   return "$" + nf(v);
 }
@@ -29,13 +32,19 @@ function len(m: number) {
   if (m < 0.01) return nf(m * 1000, 1) + " mm";
   if (m < 1) return nf(m * 100, 1) + " cm";
   if (m < 1000) return nf(m, 1) + " m";
-  return nf(m / 1000, m < 1e5 ? 1 : 0) + " km";
+  if (m < 1e9) return nf(m / 1000, m < 1e5 ? 1 : 0) + " km";
+  const km = m / 1000;
+  if (km < 1e9) return nf(km / 1e6, km < 1e7 ? 1 : 0) + " million km";
+  return km < 1e12 ? nf(km / 1e9, km < 1e10 ? 1 : 0) + " billion km" : nf(km / 1e12, 1) + " trillion km";
 }
 function mass(kg: number) {
   if (kg < 1) return nf(kg * 1000) + " g";
   if (kg < 1000) return nf(kg, 1) + " kg";
   const t = kg / 1000;
-  return t < 1e6 ? nf(t, t < 10 ? 1 : 0) + " tonnes" : nf(t / 1e6, 1) + " million tonnes";
+  if (t < 1e6) return nf(t, t < 10 ? 1 : 0) + " tonnes";
+  for (const [n, w] of [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"]] as const)
+    if (t >= n) { const x = t / n; return nf(x, x < 100 ? 1 : 0) + " " + w + " tonnes"; }
+  return "";
 }
 function dur(s: number) {
   if (s < 60) return nf(s, s < 10 ? 1 : 0) + " s";
@@ -44,7 +53,7 @@ function dur(s: number) {
   if (s < YEAR) return Math.floor(s / 86400) + " days " + Math.floor((s % 86400) / 3600) + " h";
   const y = s / YEAR;
   if (y < 100) { const yi = Math.floor(y); return yi + " yr " + Math.floor((y - yi) * 12) + " mo"; }
-  return nf(y) + " years";
+  return y < 1e6 ? nf(y) + " years" : nf(y / 1e6, y < 1e7 ? 1 : 0) + " million years";
 }
 const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 const rgb = (c: number[]) => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -125,7 +134,7 @@ export default function MoneyStack() {
       if (nx) {
         const s = document.createElement("span"); s.textContent = dur((nx[0] / BILL - v) / rate);
         next.append(`Next up: ${nx[1]} (${len(nx[0])}), in `, s);
-      } else next.textContent = h < MOON * 1.01 ? "Pixie has reached the Moon." : "Past the Moon. Pixie needs a bigger ladder.";
+      } else next.textContent = "Pixie has overtaken Voyager 1, the farthest spacecraft ever launched.";
       slider.value = String(logT);
       slider.setAttribute("aria-valuetext", dur(secs));
       el.querySelectorAll<HTMLButtonElement>("[data-r]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.r! === rate)));
