@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { titleFont as title, bodyFont as body } from "../fonts";
 import PaperFold from "./PaperFold";
 import "../money-stack/money-stack.css";
 
 // Companion page for the Ask Pixie "fold paper 42 times" YouTube video. Shares the money-stack styles and art.
-const title = Fredoka({ subsets: ["latin"], weight: ["500", "600"], variable: "--ms-title" });
-const body = Nunito({ subsets: ["latin"], weight: ["400", "700", "800"], variable: "--ms-body" });
 
 const TITLE = "Fold Paper 42 Times: The Paper Folding Simulator";
 const DESCRIPTION = "Fold one sheet of paper again and again and watch it pass a skyscraper, space, the Moon and the Sun. See why 42 folds reach the Moon, and why real paper stops at about 7.";

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { titleFont as title, bodyFont as body } from "../fonts";
 import MoneyStack from "./MoneyStack";
 import "./money-stack.css";
 
 // Companion page for the Ask Pixie "$1 every second" YouTube video.
-const title = Fredoka({ subsets: ["latin"], weight: ["500", "600"], variable: "--ms-title" });
-const body = Nunito({ subsets: ["latin"], weight: ["400", "700", "800"], variable: "--ms-body" });
 
 const TITLE = "How Tall Is Your Money? The $1 Per Second Simulator";
 const DESCRIPTION = "Earn one dollar every second and watch the stack of bills grow past Big Ben, Everest, space, the Moon and the planets. Change the rate, jump to a million, a billion or a trillion.";
