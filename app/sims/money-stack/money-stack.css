@@ -1,0 +1,51 @@
+/* Scoped to the money-stack sim page (.ms). Ask Pixie palette: teal, cream, Pixie orange, bill green. */
+.ms{color-scheme:light dark;
+--bg:light-dark(#128583,#0b3d42);--bg2:light-dark(#0e6f6e,#082f33);
+--card:light-dark(#fff6e6,#12292c);--ink:light-dark(#1f1a16,#f6ecdb);--soft:light-dark(#6b5d50,#b9c9c6);
+--on:#fffaf0;--or:#f28c30;--or2:light-dark(#c9621a,#ffab5e);--bill:#78b268;--line:light-dark(#e8d9bf,#24474b);
+background:var(--bg);color:var(--on);font:16px/1.55 var(--ms-body),system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.ms *{box-sizing:border-box;min-width:0}
+.ms h1,.ms h2{font-family:var(--ms-title),"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.ms h1{font-size:clamp(32px,4.6vw,50px)}.ms h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.ms a{color:inherit}
+.ms .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px)}
+.ms .wrap{max-width:1240px;margin:0 auto}
+.ms header.band{padding-bottom:12px}
+.ms .kick{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:8px;opacity:.92}
+.ms .kick img{width:34px;height:auto}
+.ms .lede{max-width:62ch;margin:10px 0 0;font-size:17px;opacity:.95}
+.ms .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
+@media(max-width:820px){.ms .sim{grid-template-columns:minmax(0,1fr)}.ms .scene{order:-1}}
+.ms .panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:14px}
+.ms .bal{font-family:var(--ms-title),system-ui,sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,60px);line-height:1;letter-spacing:-.5px;overflow-wrap:anywhere}
+.ms .lab{font-size:14px;color:var(--soft);font-weight:700}
+.ms .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ms .stats b{display:block;font-size:clamp(17px,2vw,21px);font-weight:800}
+.ms .next{background:light-dark(#ffe8cc,#1d3b3f);border-radius:12px;padding:9px 12px;font-weight:700}
+.ms .next span{color:var(--or2)}
+.ms .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ms button,.ms .num{font:inherit;font-weight:800;border-radius:999px;min-height:44px;padding:0 16px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ms button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#24140a}
+.ms button:focus-visible,.ms input:focus-visible,.ms a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ms .play{background:var(--ink);color:var(--card);border-color:var(--ink);min-width:110px}
+.ms .num{width:120px;font-size:16px;padding:0 14px;cursor:text}
+.ms input[type=range]{width:100%;accent-color:var(--or);height:44px}
+.ms .scene{position:relative;border-radius:22px;overflow:hidden;min-height:440px;background:#8fd0f0}
+.ms canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.ms .note{font-size:14px;color:var(--soft);margin:0}
+.ms .cmp{display:grid;gap:18px}
+.ms .grp{background:var(--bg);border-radius:18px;padding:16px 18px}
+.ms .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.ms .bar i{display:block;height:26px;border-radius:6px;background:var(--bill);min-width:3px}
+.ms .bar span{font-weight:800}
+.ms .bar em{font-style:normal;opacity:.9;font-size:15px;margin-left:8px;white-space:nowrap}
+.ms .trk{display:flex;align-items:center;flex-wrap:wrap}
+.ms .big{font-family:var(--ms-title),system-ui,sans-serif;font-size:clamp(26px,3vw,34px);color:#ffd9ad}
+.ms .cta{background:#140c08;color:#fff}
+.ms .cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media(max-width:820px){.ms .cta .wrap{grid-template-columns:minmax(0,1fr)}}
+.ms .cta img{width:100%;height:auto;border-radius:16px;display:block}
+.ms .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#ff6a13;color:#1a0d05!important;font-weight:800;text-decoration:none;margin-top:6px}
+.ms footer{font-size:14px;opacity:.9}
+.ms footer p{margin:6px 0;max-width:90ch}
+@media(prefers-reduced-motion:reduce){.ms *{transition:none!important;animation:none!important}}
