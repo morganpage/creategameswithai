@@ -10,6 +10,12 @@ export type Sim = {
 
 export const SIMS: Sim[] = [
   {
+    slug: "human-tower",
+    title: "What if everyone stood on each other's shoulders?",
+    hook: "Stack people 1.4 metres at a time and watch the tower pass Big Ben, space, the Moon and the Sun.",
+    thumb: "/sims/human-tower/thumb.jpg",
+  },
+  {
     slug: "paper-fold",
     title: "Fold paper 42 times and it reaches the Moon",
     hook: "Every fold doubles the thickness. Watch one sheet pass a skyscraper, space, the Moon and the Sun.",
