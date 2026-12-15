@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
         destination: "/sims/penny-double?utm_source=youtube&utm_medium=video&utm_campaign=penny-double",
         permanent: false,
       },
+      {
+        source: "/rice",
+        destination: "/sims/rice-chessboard?utm_source=youtube&utm_medium=video&utm_campaign=rice-chessboard",
+        permanent: false,
+      },
     ];
   },
 };

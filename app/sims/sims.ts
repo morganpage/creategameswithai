@@ -10,6 +10,12 @@ export type Sim = {
 
 export const SIMS: Sim[] = [
   {
+    slug: "rice-chessboard",
+    title: "One grain of rice, doubled on every square of a chessboard",
+    hook: "Lay each square's grains end to end and watch the rice pass the Eiffel Tower, the Moon, the Sun and the nearest star.",
+    thumb: "/sims/rice-chessboard/thumb.jpg",
+  },
+  {
     slug: "penny-double",
     title: "$1 million now, or a penny doubled every day?",
     hook: "Double one penny every day and watch the stack pass Big Ben, space, the Moon and the Sun.",
