@@ -1,0 +1,11 @@
+/* /sims index cards. Builds on the shared .ms sim styles in money-stack/money-stack.css. */
+.ms .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;margin-top:8px}
+.ms .card{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.ms .card:hover{transform:translateY(-3px);box-shadow:0 10px 0 var(--bg2)}
+.ms .card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg2)}
+.ms .card .ph{aspect-ratio:16/9;background:var(--or);display:grid;place-items:center}
+.ms .card .ph img{width:22%;height:auto;aspect-ratio:auto;background:none}
+.ms .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ms .card h2{font-size:clamp(22px,2.4vw,26px);margin:0}
+.ms .card p{margin:0;color:var(--soft)}
+.ms .card .go{margin-top:auto;padding-top:6px;font-weight:800;color:var(--or2)}

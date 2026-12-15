@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SIMS, simPath } from "./sims/sims";
+
+const SITE = "https://www.creategameswithai.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: "https://www.creategameswithai.com/", changeFrequency: "weekly", priority: 1 },
-    { url: "https://www.creategameswithai.com/sims/money-stack", changeFrequency: "monthly", priority: 0.6 },
-    { url: "https://www.creategameswithai.com/sims/paper-fold", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE}/sims`, changeFrequency: "weekly", priority: 0.7 },
+    ...SIMS.map((s) => ({ url: `${SITE}${simPath(s)}`, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

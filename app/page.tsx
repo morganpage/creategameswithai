@@ -1,5 +1,6 @@
 import FirstRun from "./FirstRun";
 import KitForm from "./KitForm";
+import { SIMS, simPath } from "./sims/sims";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
 <header style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "20px 24px", "display": "flex", "flexWrap": "wrap", "gap": "16px", "justifyContent": "space-between", "alignItems": "center"}}>
 <div style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "13px", "lineHeight": "1.6"}}>CREATE GAMES <span style={{"color": "#FF6A00"}}>WITH AI</span></div>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "20px", "alignItems": "center"}}>
+<a href="/sims" className="plausible-event-name=Sims+Index plausible-event-position=header" style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#29E7FF", "textDecoration": "none", "borderBottom": "3px solid #29E7FF", "paddingBottom": "4px"}}>PLAY THE SIMS</a>
 <span style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#FFD23F"}}>HI-SCORE 762 PLAYERS</span>
 <a href="https://www.skool.com/ai-craft/about" className="plausible-event-name=Join+Skool plausible-event-position=header" style={{"background": "#FF6A00", "color": "#1A0A00", "padding": "14px 20px", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "textDecoration": "none", "boxShadow": "4px 4px 0 #FFD23F"}}>INSERT COIN</a>
 </div>
@@ -50,6 +52,26 @@ export default function Home() {
 </div>
 </section>
 
+<section id="sims" style={{"background": "#0B0620", "borderBottom": "4px solid #F28C30"}}>
+<div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "72px 24px", "display": "flex", "flexDirection": "column", "gap": "28px"}}>
+<div style={{"display": "flex", "flexWrap": "wrap", "gap": "16px", "alignItems": "flex-end", "justifyContent": "space-between"}}>
+<div style={{"display": "flex", "flexDirection": "column", "gap": "12px"}}>
+<div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#F28C30"}}><img src="/sims/money-stack/pixie.png" alt="" width={28} height={41} style={{"display": "block"}} />ASK PIXIE SIMS</div>
+<h2 style={{"margin": "0", "fontFamily": "'Barlow Condensed', sans-serif", "fontWeight": "800", "textTransform": "uppercase", "fontSize": "clamp(40px, 5vw, 64px)", "lineHeight": "0.95"}}>Play with big numbers</h2>
+<p style={{"margin": "0", "color": "#E4DBFF", "fontSize": "18px", "lineHeight": "1.5", "maxWidth": "56ch"}}>Interactive simulators from the Ask Pixie videos, all built with AI.</p>
+</div>
+<a href="/sims" className="plausible-event-name=Sims+Index plausible-event-position=home-section" style={{"background": "#F28C30", "color": "#24140A", "padding": "16px 20px", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "textDecoration": "none", "boxShadow": "4px 4px 0 #29E7FF"}}>ALL SIMS →</a>
+</div>
+<div style={{"display": "grid", "gridTemplateColumns": "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", "gap": "20px"}}>
+{SIMS.slice(0, 3).map((s) => (
+<a key={s.slug} href={simPath(s)} style={{"background": "#170D33", "border": "3px solid #3A2A6B", "color": "#F5F1FF", "textDecoration": "none", "display": "flex", "flexDirection": "column"}}>
+{s.thumb && <img src={s.thumb} alt="" width={640} height={360} loading="lazy" style={{"display": "block", "width": "100%", "height": "auto", "aspectRatio": "16 / 9", "objectFit": "cover"}} />}
+<span style={{"padding": "16px 18px", "fontFamily": "'Barlow Condensed', sans-serif", "fontWeight": "800", "fontSize": "24px", "lineHeight": "1.1", "textTransform": "uppercase"}}>{s.title}</span>
+</a>
+))}
+</div>
+</div>
+</section>
 
 <FirstRun />
 <section style={{"background": "#170D33", "borderTop": "4px solid #FF3D8B", "borderBottom": "4px solid #FF3D8B"}}>

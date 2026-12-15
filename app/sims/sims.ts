@@ -1,0 +1,26 @@
+// Every Ask Pixie simulator, newest first. Read by /sims, the homepage and the sitemap:
+// adding a sim is one entry here (plus its page under app/sims/<slug>).
+
+export type Sim = {
+  slug: string; // folder under app/sims, served at /sims/<slug>
+  title: string; // card heading: the video's question
+  hook: string; // one line under the title
+  thumb?: string; // 16:9 image under /public, optional
+};
+
+export const SIMS: Sim[] = [
+  {
+    slug: "paper-fold",
+    title: "Fold paper 42 times and it reaches the Moon",
+    hook: "Every fold doubles the thickness. Watch one sheet pass a skyscraper, space, the Moon and the Sun.",
+    thumb: "/sims/paper-fold/thumb.jpg",
+  },
+  {
+    slug: "money-stack",
+    title: "What if you earned $1 every second?",
+    hook: "Stack a bill every second and watch your money pass Big Ben, Everest, space and the Moon.",
+    thumb: "/sims/money-stack/thumb.jpg",
+  },
+];
+
+export const simPath = (s: Sim) => `/sims/${s.slug}`;
