@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         destination: "/sims/paper-fold?utm_source=youtube&utm_medium=video&utm_campaign=paper-fold",
         permanent: false,
       },
+      {
+        source: "/tower",
+        destination: "/sims/human-tower?utm_source=youtube&utm_medium=video&utm_campaign=human-tower",
+        permanent: false,
+      },
     ];
   },
 };
