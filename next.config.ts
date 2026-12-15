@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         destination: "/sims/human-tower?utm_source=youtube&utm_medium=video&utm_campaign=human-tower",
         permanent: false,
       },
+      {
+        source: "/penny",
+        destination: "/sims/penny-double?utm_source=youtube&utm_medium=video&utm_campaign=penny-double",
+        permanent: false,
+      },
     ];
   },
 };

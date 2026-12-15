@@ -10,6 +10,12 @@ export type Sim = {
 
 export const SIMS: Sim[] = [
   {
+    slug: "penny-double",
+    title: "$1 million now, or a penny doubled every day?",
+    hook: "Double one penny every day and watch the stack pass Big Ben, space, the Moon and the Sun.",
+    thumb: "/sims/penny-double/thumb.jpg",
+  },
+  {
     slug: "human-tower",
     title: "What if everyone stood on each other's shoulders?",
     hook: "Stack people 1.4 metres at a time and watch the tower pass Big Ben, space, the Moon and the Sun.",
