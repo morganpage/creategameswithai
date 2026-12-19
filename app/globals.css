@@ -1,6 +1,20 @@
 
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0B0620}
 a{color:#FFD23F}a:hover{color:#FFE680}
+
+.site-footer{border-top:1px solid rgba(169,155,214,.28);color:#A99BD6;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8}
+.site-footer-inner{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.site-footer-copy{margin:0}
+.site-footer-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center}
+.site-footer-links li{display:inline-flex;align-items:center}
+.site-footer-links li:not(:last-child)::after{content:"·";margin:0 12px;color:#A99BD6;pointer-events:none}
+.site-footer a{color:#FFD23F;text-decoration:none}
+.site-footer a:hover{color:#FFE680;text-decoration:underline;text-underline-offset:3px}
+.site-footer a:focus-visible{outline:3px solid #29E7FF;outline-offset:4px}
+@media (max-width:640px){
+  .site-footer-links{flex-direction:column;align-items:flex-start;gap:12px}
+  .site-footer-links li:not(:last-child)::after{content:none;margin:0}
+}
 .scan{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.035) 0 2px,transparent 2px 4px)}
 .grid-floor{background-image:linear-gradient(rgba(255,61,139,0.35) 2px,transparent 2px),linear-gradient(90deg,rgba(255,61,139,0.35) 2px,transparent 2px);background-size:56px 56px}
 .bricks{background-color:#C2410C;background-image:linear-gradient(#0B0620 3px,transparent 3px),linear-gradient(90deg,#0B0620 3px,transparent 3px);background-size:40px 20px}
