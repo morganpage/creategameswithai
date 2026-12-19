@@ -1,26 +1,18 @@
-import type { Metadata } from "next";
 import { titleFont as title, bodyFont as body } from "../fonts";
 import MoneyStack from "./MoneyStack";
+import { SimCta, SimFaq, SimJsonLd, SimNav, SimVideo, SimWatchLine } from "../SimPage";
+import SimShare from "../SimShare";
+import { simMetadata } from "../sims";
 import "./money-stack.css";
 
 // Companion page for the Ask Pixie "$1 every second" YouTube video.
 
-const TITLE = "How Tall Is Your Money? The $1 Per Second Simulator";
-const DESCRIPTION = "Earn one dollar every second and watch the stack of bills grow past Big Ben, Everest, space, the Moon and the planets. Change the rate, jump to a million, a billion or a trillion.";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/sims/money-stack" },
-  openGraph: { type: "website", url: "/sims/money-stack", title: TITLE, description: DESCRIPTION, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
-};
-
-const SKOOL = "https://www.skool.com/ai-craft/about";
+export const metadata = simMetadata("money-stack");
 
 export default function MoneyStackPage() {
   return (
     <div className={`ms ${title.variable} ${body.variable}`}>
+      <SimJsonLd slug="money-stack" />
       <header className="band">
         <div className="wrap">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,6 +25,8 @@ export default function MoneyStackPage() {
       <section className="band" style={{ paddingTop: 12 }}>
         <MoneyStack />
       </section>
+
+      <SimVideo slug="money-stack" />
 
       <section className="band" style={{ background: "var(--bg2)" }}>
         <div className="wrap">
@@ -54,23 +48,14 @@ export default function MoneyStackPage() {
         </div>
       </section>
 
-      <section className="band cta">
-        <div className="wrap">
-          <a href={SKOOL} className="plausible-event-name=Join+Skool plausible-event-position=money-stack-banner" aria-label="Create Games With AI community">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sims/money-stack/banner.jpg" alt="Create Games With AI: master AI game development, publish games and earn" width={1084} height={576} />
-          </a>
-          <div>
-            <h2>Build sims like this with AI</h2>
-            <p className="lede">This simulator was made with AI. Create Games With AI is a community for making games and interactive sims like it, from first idea to published game.</p>
-            <a className="btn plausible-event-name=Join+Skool plausible-event-position=money-stack-button" href={SKOOL}>Join Create Games With AI</a>
-          </div>
-        </div>
-      </section>
+      <SimFaq slug="money-stack" />
+      <SimShare slug="money-stack" />
+      <SimNav slug="money-stack" />
+      <SimCta slug="money-stack" />
 
       <footer className="band">
         <div className="wrap">
-          <p>Watch the video: <a href="https://www.youtube.com/@AskPixie">Ask Pixie on YouTube</a>. More from <a href="/">Create Games with AI</a>.</p>
+          <SimWatchLine slug="money-stack" />
           <p>Assumptions: one bill = 0.109 mm and 1 g. Landmark heights and distances are approximate: Elizabeth Tower 96 m, Eiffel Tower 330 m, Burj Khalifa 828 m, Everest 8,849 m, airliner cruise about 11 km, edge of space (Kármán line) 100 km, ISS about 400 km, GPS orbit about 20,200 km, geostationary orbit 35,786 km, Moon about 384,400 km (average); James Webb Space Telescope about 1.5 million km; closest approaches of Venus about 38 million km, Mars about 54.6 million km, Jupiter about 588 million km and Saturn about 1.2 billion km; Sun about 149.6 million km; Pluto about 5.9 billion km (average); Voyager 1 about 25.9 billion km (one light-day, reached in late 2026).</p>
         </div>
       </footer>

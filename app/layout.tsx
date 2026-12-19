@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Create Games with AI", url: SITE, logo: `${SITE}/og.jpg`, founder: { "@type": "Person", name: "Morgan Page" }, sameAs: ["https://www.skool.com/ai-craft"] },
+    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Create Games with AI", url: SITE, logo: `${SITE}/og.jpg`, founder: { "@type": "Person", name: "Morgan Page" }, sameAs: ["https://www.skool.com/ai-craft/about", "https://www.youtube.com/@MorganPageTech", "https://www.youtube.com/@AskPixie", "https://x.com/PlatoEvolved", "https://www.gudarcade.com/"] },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Create Games with AI", publisher: { "@id": `${SITE}/#org` } },
   ],
 };
