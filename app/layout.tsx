@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import MetaPixel from "./MetaPixel";
+import SiteFooter from "./SiteFooter";
 import "./globals.css";
 
 const SITE = "https://www.creategameswithai.com";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
+        <SiteFooter />
         <MetaPixel />
         {/* Privacy-friendly analytics by Plausible */}
         <Script src="https://plausible.io/js/pa-z23RRNWB6Crn2M0wZENpC.js" strategy="afterInteractive" />

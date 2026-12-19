@@ -202,7 +202,6 @@ export default function Home() {
 </div>
 </section>
 
-<footer style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "28px 24px", "color": "#A99BD6", "fontFamily": "'Press Start 2P', monospace", "fontSize": "9px", "lineHeight": "1.8"}}>© CREATE GAMES WITH AI · MORGAN PAGE · GAME OVER? NEVER.</footer>
 </div>
 
     </>
