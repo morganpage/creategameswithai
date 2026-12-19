@@ -63,9 +63,9 @@ export default function Home() {
 <a href="/sims" className="plausible-event-name=Sims+Index plausible-event-position=home-section" style={{"background": "#F28C30", "color": "#24140A", "padding": "16px 20px", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "textDecoration": "none", "boxShadow": "4px 4px 0 #29E7FF"}}>ALL SIMS →</a>
 </div>
 <div style={{"display": "grid", "gridTemplateColumns": "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", "gap": "20px"}}>
-{SIMS.slice(0, 3).map((s) => (
+{SIMS.map((s) => (
 <a key={s.slug} href={simPath(s)} style={{"background": "#170D33", "border": "3px solid #3A2A6B", "color": "#F5F1FF", "textDecoration": "none", "display": "flex", "flexDirection": "column"}}>
-{s.thumb && <img src={s.thumb} alt="" width={640} height={360} loading="lazy" style={{"display": "block", "width": "100%", "height": "auto", "aspectRatio": "16 / 9", "objectFit": "cover"}} />}
+{s.thumb && <img src={s.thumb} alt={s.thumbAlt} width={640} height={360} loading="lazy" style={{"display": "block", "width": "100%", "height": "auto", "aspectRatio": "16 / 9", "objectFit": "cover"}} />}
 <span style={{"padding": "16px 18px", "fontFamily": "'Barlow Condensed', sans-serif", "fontWeight": "800", "fontSize": "24px", "lineHeight": "1.1", "textTransform": "uppercase"}}>{s.title}</span>
 </a>
 ))}

@@ -38,7 +38,7 @@ export default function SimsIndexPage() {
             <Link key={s.slug} href={simPath(s)} className="card">
               {s.thumb ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={s.thumb} alt="" width={640} height={360} loading="lazy" />
+                <img src={s.thumb} alt={s.thumbAlt} width={640} height={360} loading="lazy" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <div className="ph"><img src="/sims/money-stack/pixie.png" alt="" width={208} height={302} /></div>
