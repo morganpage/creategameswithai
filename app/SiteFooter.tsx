@@ -1,3 +1,16 @@
+const SITE_LINKS = [
+  {
+    href: "/guide",
+    label: "5-Minute Guide",
+    ariaLabel: "Make a game with AI in 5 minutes guide",
+  },
+  {
+    href: "/sims",
+    label: "Ask Pixie Sims",
+    ariaLabel: "Ask Pixie simulators",
+  },
+] as const;
+
 const CHANNELS = [
   {
     href: "https://www.skool.com/ai-craft/about",
@@ -33,6 +46,17 @@ export default function SiteFooter() {
         <p className="site-footer-copy">
           © CREATE GAMES WITH AI · MORGAN PAGE · GAME OVER? NEVER.
         </p>
+        <nav aria-label="Create Games with AI site">
+          <ul className="site-footer-links">
+            {SITE_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} aria-label={link.ariaLabel}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-label="Create Games with AI channels">
           <ul className="site-footer-links">
             {CHANNELS.map((channel) => (
