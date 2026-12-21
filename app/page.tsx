@@ -11,6 +11,7 @@ export default function Home() {
 <header style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "20px 24px", "display": "flex", "flexWrap": "wrap", "gap": "16px", "justifyContent": "space-between", "alignItems": "center"}}>
 <div style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "13px", "lineHeight": "1.6"}}>CREATE GAMES <span style={{"color": "#FF6A00"}}>WITH AI</span></div>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "20px", "alignItems": "center"}}>
+<a href="/guide" className="plausible-event-name=Guide+Page plausible-event-position=header" style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#FFD23F", "textDecoration": "none", "borderBottom": "3px solid #FFD23F", "paddingBottom": "4px"}}>5-MIN GUIDE</a>
 <a href="/sims" className="plausible-event-name=Sims+Index plausible-event-position=header" style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#29E7FF", "textDecoration": "none", "borderBottom": "3px solid #29E7FF", "paddingBottom": "4px"}}>PLAY THE SIMS</a>
 <span style={{"fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "color": "#FFD23F"}}>HI-SCORE 762 PLAYERS</span>
 <a href="https://www.skool.com/ai-craft/about" className="plausible-event-name=Join+Skool plausible-event-position=header" style={{"background": "#FF6A00", "color": "#1A0A00", "padding": "14px 20px", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "textDecoration": "none", "boxShadow": "4px 4px 0 #FFD23F"}}>INSERT COIN</a>
@@ -48,6 +49,7 @@ export default function Home() {
 <div style={{"background": "#29E7FF", "color": "#0B0620", "fontFamily": "'Press Start 2P', monospace", "fontSize": "11px", "padding": "10px 14px"}}>FREE STARTER KIT</div>
 <h2 style={{"margin": "0", "fontFamily": "'Barlow Condensed', sans-serif", "fontWeight": "800", "textTransform": "uppercase", "fontSize": "clamp(40px, 6vw, 72px)", "lineHeight": "0.95"}}>Make your first game tonight</h2>
 <p style={{"margin": "0", "color": "#E4DBFF", "fontSize": "19px", "lineHeight": "1.5", "maxWidth": "620px"}}>The one prompt and 3 steps to a playable game in about 5 minutes. No coding. Straight to your inbox.</p>
+<p style={{"margin": "0", "color": "#A99BD6", "fontSize": "16px", "lineHeight": "1.5"}}>Prefer to read first? See the <a href="/guide" className="plausible-event-name=Guide+Page plausible-event-position=starter-kit" style={{"color": "#FFD23F"}}>5-minute AI game guide</a>.</p>
 <KitForm position="starter-kit" />
 </div>
 </section>

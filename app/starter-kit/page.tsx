@@ -25,6 +25,11 @@ export default function StarterKit() {
           <div style={{ ...label, alignSelf: "flex-start", background: "#2FF801", color: "#0B5800", padding: "10px 14px" }}>KIT UNLOCKED</div>
           <h1 style={{ ...h2, fontSize: "clamp(44px, 7vw, 80px)", lineHeight: 0.95 }}>Your first game starter kit</h1>
           <p style={p}>One prompt, three steps, about five minutes. You don&apos;t need to code and you don&apos;t need to install anything.</p>
+          <p style={{ ...p, fontSize: "16px", color: "#A99BD6" }}>
+            New here? Read the{" "}
+            <a href="/guide" className="plausible-event-name=Guide+Page plausible-event-position=starter-kit-page">5-minute AI game guide</a>
+            {" "}first.
+          </p>
         </header>
 
         <section style={card}>
