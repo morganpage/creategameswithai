@@ -31,6 +31,16 @@ const nextConfig: NextConfig = {
         destination: "/sims/rice-chessboard?utm_source=youtube&utm_medium=video&utm_campaign=rice-chessboard",
         permanent: false,
       },
+      {
+        source: "/pyramid",
+        destination: "/sims/great-pyramid?utm_source=youtube&utm_medium=video&utm_campaign=great-pyramid",
+        permanent: false,
+      },
+      {
+        source: "/ai",
+        destination: "/sims/ai-computer?utm_source=youtube&utm_medium=video&utm_campaign=ai-computer",
+        permanent: false,
+      },
     ];
   },
 };

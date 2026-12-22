@@ -32,7 +32,7 @@ export type Sim = {
   sharePrompt: string;
   shareText: string; // X post body; the share URL is attached separately
   // Published Ask Pixie videos. Leave undefined until a video is live —
-  // rice-chessboard, penny-double and human-tower have none yet. When one
+  // ai-computer, great-pyramid, rice-chessboard, penny-double and human-tower have none yet. When one
   // publishes, add a `videos` array (see paper-fold / money-stack) so the
   // page embeds it and emits VideoObject JSON-LD. Do not add placeholder
   // VideoObject markup before the video exists.
@@ -40,6 +40,76 @@ export type Sim = {
 };
 
 export const SIMS: Sim[] = [
+  {
+    slug: "ai-computer",
+    title: "How big is the biggest AI computer?",
+    shortName: "Biggest AI Computer",
+    hook: "Light up a city with one AI building, print everything an AI read, and pay for it in $1 bills.",
+    thumb: "/sims/ai-computer/thumb.jpg",
+    thumbAlt: "AI computer simulator thumbnail: a huge data centre in front of a lit city with Pixie the cat, labelled A whole city?",
+    ogImageAlt: "AI computer simulator thumbnail: a huge data centre in front of a lit city with Pixie the cat",
+    metaTitle: "How Much Power Does the Biggest AI Data Center Use? Simulator",
+    metaDescription: "The biggest AI data center draws about 1 gigawatt, as much as 875,000 US homes. Try it yourself: power, questions, paper and $1 bills, all to scale.",
+    crumbName: "AI Computer Simulator",
+    faqs: [
+      {
+        q: "How much electricity does the biggest AI data center use?",
+        a: "About 1 gigawatt, as much as 875,000 American homes, or every home in a city of over two million people. It is the New Carlisle, Indiana site, built by Amazon for Anthropic, and the biggest one tracked by Epoch AI as of November 2026.",
+      },
+      {
+        q: "How much energy does one AI question use?",
+        a: "A typical question uses about 0.33 watt-hours, the same as a TV running for 15 seconds. The average is higher, about 2.9 watt-hours, because big jobs use far more. These are OpenAI's own figures and leave out training.",
+      },
+      {
+        q: "How much water does an AI question use?",
+        a: "Under 1 ml for a typical question, about a fifth of a teaspoon, even counting the power station. At the average of 11 ml, 2.5 billion messages a day come to about 11 Olympic swimming pools.",
+      },
+      {
+        q: "How tall would everything an AI read be if you printed it?",
+        a: "About 5,400 km, 13 times higher than the Space Station. That is roughly 27 trillion words on 54 billion sheets, based on the open model Qwen 3. Reading it non-stop would take over 200,000 years.",
+      },
+      {
+        q: "How much did the biggest AI data center cost?",
+        a: "About $39 billion so far, by Epoch AI's estimate. In $1 bills that is a stack about 4,290 km tall, and earning $1 a second it would take 1,245 years to pay for it.",
+      },
+    ],
+    sharePrompt: "How many homes did you guess? Share the sim and see if a friend gets closer.",
+    shareText: "One AI building uses as much electricity as 875,000 American homes. But one typical question is only 15 seconds of TV. Try the numbers yourself ⚡",
+    // No Ask Pixie AI computer video published yet.
+  },
+  {
+    slug: "great-pyramid",
+    title: "How many people did it take to build the Great Pyramid?",
+    shortName: "Great Pyramid Workforce",
+    hook: "Set the sledge speed, the ramps and the deadline, then count everyone. Can you get anywhere near Herodotus's 100,000?",
+    thumb: "/sims/great-pyramid/thumb.jpg",
+    thumbAlt: "Great Pyramid simulator thumbnail: a huge crowd at the half-built pyramid with Pixie the cat, labelled Herodotus said 100,000?",
+    ogImageAlt: "Great Pyramid simulator thumbnail: a huge crowd at the half-built pyramid with Pixie the cat",
+    metaTitle: "How Many People Built the Great Pyramid? Simulator",
+    metaDescription: "Herodotus said 100,000 people built the Great Pyramid. Set the sledge speed, ramps and working day and count them yourself: it comes to about 10,000.",
+    crumbName: "Great Pyramid Simulator",
+    faqs: [
+      {
+        q: "How many people built the Great Pyramid?",
+        a: "Probably around 10,000 at a time. This model gives roughly 7,000 to 13,000, including everyone who fed and supplied the builders. Herodotus claimed 100,000, but modern estimates are far lower.",
+      },
+      {
+        q: "How many of them were dragging stones?",
+        a: "About 1 in 10. Averaged over 20 years, around 800 to 1,400 people were pulling sledges at any moment. Cutting the stone took about 1,300 to 1,700 more.",
+      },
+      {
+        q: "How fast did they have to place the blocks?",
+        a: "One every 1.6 minutes. That is 2.3 million blocks in 20 years, working 300 days a year and 10 hours a day, or about 383 blocks a day.",
+      },
+      {
+        q: "Was the Great Pyramid built by slaves?",
+        a: "The evidence says no. The builders' own cemetery, found beside the pyramids in 1990, shows people who were given medical care and buried with honour. Archaeologists have also found the town where the workers lived and were fed.",
+      },
+    ],
+    sharePrompt: "What total did you get? Share the sim and see if a friend can reach 100,000.",
+    shareText: "Herodotus said 100,000 people built the Great Pyramid. Run the numbers and it's closer to 10,000, with only about 1 in 10 dragging stones. Try it yourself 🐫",
+    // No Ask Pixie pyramid video published yet.
+  },
   {
     slug: "rice-chessboard",
     title: "One grain of rice, doubled on every square of a chessboard",
